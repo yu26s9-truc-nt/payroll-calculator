@@ -13,7 +13,9 @@ public class App {
     System.out.print("Enter pay rate: ");
     double payRate = scanner.nextDouble();
 
-    double grossPay = hoursWorked * payRate;
+    double overtimeHoursWorked = Math.max(0, hoursWorked - 40);
+    double regularHoursWorked = hoursWorked - overtimeHoursWorked;
+    double grossPay = (regularHoursWorked * payRate) + (overtimeHoursWorked * payRate * 1.5);
     System.out.println("Gross pay for " + name + " is $" + grossPay);
 
     scanner.close();
